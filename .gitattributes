@@ -1,0 +1,12 @@
+# En el repositorio, los saltos de línea siempre son LF
+* text=auto eol=lf
+
+# Los scripts de Windows necesitan CRLF para funcionar
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Archivos binarios: Git no debe tocarlos
+*.png binary
+*.jpg binary
+*.ico binary
+*.jar binary
