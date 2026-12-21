@@ -1,4 +1,4 @@
-package io.github.imcheyo.dym.info.adapter.persistence;
+package io.github.imcheyo.dym.info.adapter.out.persistence;
 
 import io.github.imcheyo.dym.info.application.port.out.AppInfoRepository;
 import io.github.imcheyo.dym.info.domain.AppInfo;
