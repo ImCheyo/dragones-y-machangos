@@ -57,6 +57,7 @@ Desde `backend/`, con `DB_PASSWORD` igual a la contraseña del `.env`:
 
 ```powershell
 $env:DB_PASSWORD="tu-contraseña"
+$env:JWT_SECRET="tu-secreto-en-base64"
 .\mvnw spring-boot:run
 ```
 
@@ -67,6 +68,7 @@ Para comprobar que funciona: `http://localhost:8080/api/info` y `http://localhos
 | `DB_URL` | `jdbc:postgresql://localhost:5433/dym` |
 | `DB_USERNAME` | `dym` |
 | `DB_PASSWORD` | sin valor; obligatoria |
+| `JWT_SECRET` | sin valor; obligatoria (genera una con `openssl rand -base64 32`) |
 
 ### Frontend
 
