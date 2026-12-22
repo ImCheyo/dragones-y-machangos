@@ -7,6 +7,16 @@ spring:
     password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: ${DB_POOL_SIZE:5}
+  mvc:
+    problemdetails:
+      enabled: true
+
+dym:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:}
+      issuer: dym
+      access-token-ttl: 15m
 
 server:
   port: ${PORT:8080}

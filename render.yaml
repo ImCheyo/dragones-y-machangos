@@ -27,6 +27,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "26"
+      - key: JWT_SECRET
+        sync: false
     routes:
       - type: rewrite
         source: /api/*
