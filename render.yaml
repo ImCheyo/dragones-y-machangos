@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: dym-backend-test
+    runtime: docker
+    rootDir: backend
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: dym-frontend-test
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist/dym-frontend/browser
+    branch: main
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://dym-backend-test.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
