@@ -1,0 +1,27 @@
+name: Tarea
+description: Una funcionalidad nueva o una tarea técnica (infraestructura, CI, documentación…)
+projects: ["ImCheyo/3"]
+assignees: ["ImCheyo"]
+body:
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Qué problema resuelve o qué se quiere conseguir, y para quién.
+      placeholder: "Ej.: el máster necesita… / los jugadores no pueden…"
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Cuándo se da por terminada. Una casilla por cada criterio comprobable.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: notas
+    attributes:
+      label: Notas
+      description: Opcional. Decisiones previas, enlaces o lo que queda fuera de alcance.
