@@ -20,6 +20,18 @@ Herramienta para nuestras partidas de D&D 5e: fichas, tiradas y combate, con el 
 | `docs/adr/` | Decisiones de arquitectura |
 | `.github/workflows/` | Pipelines de CI/CD |
 
+## Entornos
+
+| Entorno | Dónde | URL | Cómo se despliega |
+| --- | --- | --- | --- |
+| dev | Tu PC, con Docker Compose | `http://localhost:4200` | A mano (ver abajo) |
+| test | Render + Neon, en Frankfurt | https://dym-frontend-test.onrender.com | Solo al fusionar en `main`, si pasan los checks |
+| prod | Render + Neon | Próximamente | Con tag y aprobación manual |
+
+El entorno de test se define en `render.yaml` (Blueprint de Render). Cada servicio se despliega solo cuando cambia su carpeta. Los secretos (`DB_URL`, `DB_USERNAME` y `DB_PASSWORD`) solo están en el panel de Render, nunca en el repositorio.
+
+> El backend de test usa el plan gratuito: se duerme tras 15 minutos sin uso y la primera petición tarda ~1,5 minutos en responder mientras arranca.
+
 ## Desarrollo en local
 
 ### Requisitos
