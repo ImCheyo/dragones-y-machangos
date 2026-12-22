@@ -18,7 +18,7 @@ Herramienta para nuestras partidas de D&D 5e: fichas, tiradas y combate, con el 
 | `backend/` | API en Spring Boot |
 | `frontend/` | App en Angular |
 | `docs/adr/` | Decisiones de arquitectura |
-| `.github/workflows/` | Pipelines de CI/CD (próximamente) |
+| `.github/workflows/` | Pipelines de CI/CD |
 
 ## Desarrollo en local
 
