@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build and test
+    name: Backend build and test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
