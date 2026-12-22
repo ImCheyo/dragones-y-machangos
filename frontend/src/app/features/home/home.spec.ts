@@ -40,4 +40,36 @@ describe('Home', () => {
     const alert = fixture.nativeElement.querySelector('[role="alert"]');
     expect(alert?.textContent).toContain('No se ha podido conectar');
   });
+
+  describe('while the request is pending', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('shows the loading message at first', () => {
+      const fixture = TestBed.createComponent(Home);
+      TestBed.tick();
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('Tirando iniciativa');
+
+      httpTesting.expectOne('/api/info').flush({ message: 'ok' });
+    });
+
+    it('shows the wake-up message after 3 seconds', () => {
+      const fixture = TestBed.createComponent(Home);
+      TestBed.tick();
+
+      vi.advanceTimersByTime(3000);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('El tabernero aún se está despertando');
+
+      httpTesting.expectOne('/api/info').flush({ message: 'ok' });
+    });
+  });
 });
