@@ -1,0 +1,11 @@
+<main class="home">
+  <h1>Dragones y Machangos</h1>
+
+  @if (info.isLoading()) {
+    <p>Cargando…</p>
+  } @else if (info.error()) {
+    <p role="alert">No se ha podido conectar con el servidor.</p>
+  } @else if (info.hasValue()) {
+    <p>{{ info.value().message }}</p>
+  }
+</main>

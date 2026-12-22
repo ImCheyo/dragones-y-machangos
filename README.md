@@ -16,15 +16,16 @@ Herramienta para nuestras partidas de D&D 5e: fichas, tiradas y combate, con el 
 | Carpeta | Contenido |
 | --- | --- |
 | `backend/` | API en Spring Boot |
-| `frontend/` | App en Angular (próximamente) |
+| `frontend/` | App en Angular |
 | `docs/adr/` | Decisiones de arquitectura |
-| `.github/workflows/` | Pipelines de CI/CD (próximamente) |
+| `.github/workflows/` | Pipelines de CI/CD |
 
 ## Desarrollo en local
 
 ### Requisitos
 
 - Java 25 (Eclipse Temurin)
+- Node.js 26 (o 22/24 LTS) con npm
 - Docker Desktop
 
 ### Base de datos
@@ -55,10 +56,20 @@ Para comprobar que funciona: `http://localhost:8080/api/info` y `http://localhos
 | `DB_USERNAME` | `dym` |
 | `DB_PASSWORD` | sin valor; obligatoria |
 
-### Tests
+### Frontend
+
+Desde `frontend/`, con el backend arrancado:
 
 ```powershell
-.\mvnw test
+npm install
+npm start
 ```
 
-Necesitan Docker Desktop abierto: Testcontainers levanta un PostgreSQL desechable para cada ejecución.
+La app queda en `http://localhost:4200`. Las llamadas a `/api` se redirigen al backend (`localhost:8080`) mediante `src/proxy.conf.json`.
+
+### Tests
+
+| Parte | Dónde | Comando | Necesita |
+| --- | --- | --- | --- |
+| Backend | `backend/` | `.\mvnw test` | Docker Desktop abierto (Testcontainers) |
+| Frontend | `frontend/` | `npx ng test --watch=false` | Nada |
